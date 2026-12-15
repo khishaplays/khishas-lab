@@ -346,7 +346,7 @@
 
 .journey-education-records {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -357,13 +357,32 @@
   background: rgba(248, 236, 220, 0.58);
 }
 
+.journey-education-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  place-items: center;
+  border: 1px solid rgba(112, 71, 55, 0.3);
+  border-radius: 50%;
+  color: var(--mocha);
+}
+
 .journey-education-record h3 {
   margin: 0 0 7px;
   color: var(--espresso);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.015em;
+}
+
+.journey-education-focus-label {
+  margin: 0 0 4px !important;
+  color: var(--caramel) !important;
+  font-size: 0.62rem !important;
+  font-weight: 600;
+  letter-spacing: 0.12em;
 }
 
 .journey-education-record .journey-education-institution {
@@ -403,6 +422,42 @@
   background: rgba(173, 118, 87, 0.12);
   color: var(--espresso);
   font-size: 0.7rem;
+}
+
+.journey-education-expand {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  margin-top: 14px;
+  padding: 7px 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0;
+  border-top: 1px solid rgba(44, 25, 19, 0.13);
+  background: transparent;
+  color: var(--mocha);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.journey-education-expand:focus-visible {
+  outline: 2px solid var(--mocha);
+  outline-offset: 3px;
+}
+
+.journey-strathmore-description {
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.journey-strathmore-learning .journey-learning-label {
+  margin-top: 12px;
 }
 
 .journey-reflection {
@@ -565,6 +620,10 @@
     align-items: flex-end;
     flex-direction: column-reverse;
     gap: 9px;
+  }
+
+  .journey-education-records {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { ArrowDown, ArrowUpRight, BookOpen, ExternalLink } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  BookOpen,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  GraduationCap,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { projects } from "../data/projects";
@@ -40,6 +48,7 @@ function JourneyProjectLink({ project }) {
 }
 
 function MilestoneDetails({ milestone, isOpen }) {
+  const [openEducationRecord, setOpenEducationRecord] = useState(null);
   const relatedProjects = milestone.projectIds
     .map((projectId) => projects.find((project) => project.id === projectId))
     .filter(Boolean);
@@ -62,12 +71,35 @@ function MilestoneDetails({ milestone, isOpen }) {
           <div className="journey-education-records">
             {education.records.map((record) => (
               <article className="journey-education-record" key={record.id}>
-                <h3>{record.programme}</h3>
+                <div className="journey-education-icon">
+                  <GraduationCap
+                    size={25}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                </div>
+                {record.focus && (
+                  <p className="journey-education-focus-label">
+                    DESCRIPTIVE FOCUS
+                  </p>
+                )}
+                <h3>{record.programme || record.focus}</h3>
                 <p className="journey-education-institution">
                   {record.institution}
+                  {record.abbreviation && ` (${record.abbreviation})`}
                 </p>
                 <p>{record.date}</p>
                 {record.credential && <p>{record.credential}</p>}
+                {record.relevantSkills && (
+                  <>
+                    <p className="journey-learning-label">RELEVANT SKILLS</p>
+                    <ul className="journey-learning-areas">
+                      {record.relevantSkills.map((skill) => (
+                        <li key={skill}>{skill}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
                 {record.learningAreas && (
                   <>
                     <p className="journey-learning-label">
@@ -79,6 +111,60 @@ function MilestoneDetails({ milestone, isOpen }) {
                       ))}
                     </ul>
                   </>
+                )}
+                {record.experience && (
+                  <>
+                    <p className="journey-learning-label">
+                      EXPERIENCE INCLUDES
+                    </p>
+                    <ul className="journey-learning-areas">
+                      {record.experience.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {record.technicalLearning && (
+                  <div className="journey-strathmore-learning">
+                    <button
+                      className="journey-education-expand"
+                      type="button"
+                      aria-expanded={openEducationRecord === record.id}
+                      aria-controls={`journey-education-learning-${record.id}`}
+                      onClick={() =>
+                        setOpenEducationRecord((open) =>
+                          open === record.id ? null : record.id,
+                        )
+                      }
+                    >
+                      <span>{record.technicalLearning.heading}</span>
+                      {openEducationRecord === record.id ? (
+                        <ChevronUp size={16} aria-hidden="true" />
+                      ) : (
+                        <ChevronDown size={16} aria-hidden="true" />
+                      )}
+                    </button>
+                    <div
+                      id={`journey-education-learning-${record.id}`}
+                      hidden={openEducationRecord !== record.id}
+                    >
+                      <p className="journey-strathmore-description">
+                        {record.technicalLearning.description}
+                      </p>
+                      {record.technicalLearning.groups.map((group) => (
+                        <div key={group.label}>
+                          <p className="journey-learning-label">
+                            {group.label}
+                          </p>
+                          <ul className="journey-learning-areas">
+                            {group.items.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 )}
               </article>
             ))}

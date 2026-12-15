@@ -75,6 +75,21 @@
   line-height: 1.75;
 }
 
+.about-intro-prose {
+  max-width: 700px;
+}
+
+.about-intro-prose p {
+  margin: 0 0 15px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.about-intro-prose p:last-child {
+  margin-bottom: 24px;
+}
+
 .about-text-link,
 .about-project-link,
 .about-cta-primary,
@@ -226,7 +241,7 @@
   display: grid;
   max-width: 1000px;
   margin-left: clamp(42px, 8vw, 115px);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: 18px;
 }
@@ -267,6 +282,14 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.015em;
+}
+
+.about-education-focus-label {
+  margin: 0 0 4px;
+  color: var(--caramel);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
 }
 
 .about-education-institution {
@@ -311,6 +334,175 @@
   background: rgba(173, 118, 87, 0.12);
   color: var(--espresso);
   font-size: 0.72rem;
+}
+
+.about-strathmore-learning {
+  margin-top: 18px;
+}
+
+.about-education-expand {
+  display: flex;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 0;
+  border-top: 1px solid var(--about-line);
+  background: transparent;
+  color: var(--mocha);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.about-education-expand:focus-visible {
+  outline: 2px solid var(--mocha);
+  outline-offset: 3px;
+}
+
+.about-strathmore-details > p {
+  margin: 8px 0 14px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.about-strathmore-details .about-education-label {
+  margin: 12px 0 8px;
+}
+
+.about-skills-intro {
+  max-width: 800px;
+  margin: -18px 0 24px clamp(42px, 8vw, 115px);
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.about-skill-groups {
+  display: grid;
+  max-width: 1000px;
+  margin-left: clamp(42px, 8vw, 115px);
+  gap: 10px;
+}
+
+.about-skill-group {
+  border: 1px solid var(--about-line);
+  background: var(--about-paper);
+}
+
+.about-skill-group > summary {
+  display: flex;
+  min-height: 56px;
+  padding: 12px 17px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--espresso);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.about-skill-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-skill-group > summary::after {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-right: 1.5px solid var(--mocha);
+  border-bottom: 1.5px solid var(--mocha);
+  content: "";
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 160ms ease;
+}
+
+.about-skill-group[open] > summary::after {
+  transform: rotate(225deg) translate(-2px, -1px);
+}
+
+.about-skill-group > summary > span:last-child {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.about-skill-tags {
+  display: flex;
+  margin: 0;
+  padding: 0 17px 17px;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.about-skill-tags li {
+  padding: 6px 10px;
+  border: 1px solid rgba(112, 71, 55, 0.18);
+  border-radius: 999px;
+  background: rgba(223, 194, 164, 0.18);
+  color: var(--mocha);
+  font-size: 0.8rem;
+}
+
+.about-suggested-skills > p {
+  margin: 0 17px 14px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.about-suggested-groups {
+  display: grid;
+  padding: 0 17px 17px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.about-suggested-groups h3 {
+  margin: 0 0 8px;
+  color: var(--mocha);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.about-suggested-groups .about-skill-tags {
+  padding: 0;
+}
+
+.about-skills-links {
+  display: flex;
+  margin: 20px 0 0 clamp(42px, 8vw, 115px);
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.about-work-link {
+  margin: 24px 0 0 clamp(42px, 8vw, 115px);
+}
+
+.about-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.about-page.about-reveal-ready .about-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 380ms ease, transform 380ms ease;
+}
+
+.about-page.about-reveal-ready .about-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .about-margin-mark {
@@ -579,6 +771,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .about-education-records {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .about-principle:nth-child(3) {
     grid-column: 1 / -1;
     border-top: 1px solid var(--about-line);
@@ -634,6 +830,10 @@
   .about-education-card,
   .about-education-summary,
   .about-education-records,
+  .about-skills-intro,
+  .about-skill-groups,
+  .about-skills-links,
+  .about-work-link,
   .about-philosophy-intro,
   .about-principles,
   .about-building-heading,
@@ -649,6 +849,10 @@
   .about-education-records {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+  }
+
+  .about-suggested-groups {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .about-education-card h2,
@@ -717,5 +921,11 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .about-page.about-reveal-ready .about-reveal,
+  .about-page.about-reveal-ready .about-reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
 }

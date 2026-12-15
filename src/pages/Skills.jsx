@@ -104,6 +104,15 @@ function TechnologyDetails({ technology }) {
             No related project is listed in the current project data.
           </p>
         )}
+        {technology.contextPath && (
+          <Link
+            className="toolkit-project-link toolkit-context-link"
+            to={technology.contextPath}
+          >
+            {technology.contextLabel}
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </section>
   );
@@ -146,11 +155,11 @@ function Skills() {
         <div className="toolkit-intro-copy">
           <p className="toolkit-eyebrow">KHISHA'S LAB / THE TOOLKIT</p>
           <h1>
-            Tools of <em>the trade.</em>
+            Skills &amp; <em>tools.</em>
           </h1>
           <p>
-            Technologies connected to the projects in my workbench. Select a
-            note to see where each one appears.
+            Verified skills and tools represented in project data, coursework,
+            and confirmed collaborative software work.
           </p>
         </div>
         <div className="toolkit-stamp" aria-hidden="true">
@@ -166,7 +175,7 @@ function Skills() {
         <ToolkitSectionHeading
           index="01"
           eyebrow="A WORKING COLLECTION"
-          title="Technology index"
+          title="Skills and tools index"
           id="toolkit-skills-title"
         />
 
@@ -174,7 +183,7 @@ function Skills() {
           <div
             className="toolkit-filters"
             role="group"
-            aria-label="Filter technologies by category"
+            aria-label="Filter skills and tools by category"
           >
             {toolkitCategories.map((category) => (
               <button
@@ -189,12 +198,12 @@ function Skills() {
             ))}
           </div>
           <span className="toolkit-count" role="status" aria-live="polite">
-            {String(visibleTechnologies.length).padStart(2, "0")} TECHNOLOGIES
+            {String(visibleTechnologies.length).padStart(2, "0")} SKILLS &amp; TOOLS
           </span>
         </div>
 
         <div className="toolkit-browser">
-          <ul className="toolkit-technology-list" aria-label="Technologies">
+          <ul className="toolkit-technology-list" aria-label="Skills and tools">
             {visibleTechnologies.map((technology) => (
               <TechnologyButton
                 key={technology.id}

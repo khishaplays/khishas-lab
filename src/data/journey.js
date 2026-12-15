@@ -1,29 +1,78 @@
 const education = {
   summary:
-    "My background combines software engineering and software innovation, bringing together technical problem-solving, creative thinking, and a practical approach to building meaningful digital solutions.",
+    "My background combines software engineering and software innovation, bringing together technical problem-solving, creative thinking, and a practical approach to building meaningful digital solutions. At The Catholic University of Eastern Africa, my experience has included practical software development learning, group software projects, collaborative problem-solving, and hackathon participation.",
   records: [
-    {
-      id: "moringa",
-      institution: "Moringa School",
-      programme: "Software Engineering",
-      date: "May 2026 – December 2026",
-      learningAreas: [
-        "Python",
-        "JavaScript",
-        "React",
-        "APIs",
-        "Databases",
-        "Git/GitHub",
-        "Collaborative software development",
-      ],
-    },
+   {
+  id: "moringa",
+  institution: "Moringa School",
+  programme: "Software Engineering",
+  date: "May 2026 – December 2026",
+  credential: "Certificate · awarded 4 December 2026",
+  learningAreas: [
+    "Computer Science Fundamentals",
+    "Front-end Engineering",
+    "Back-end Engineering",
+    "Full-stack Development",
+    "API Development",
+    "Python",
+    "JavaScript",
+    "React",
+    "Databases",
+    "Git/GitHub",
+  ],
+},
     {
       id: "strathmore",
       institution: "Strathmore University",
       programme: "Software Innovation",
       date: "2025 / 2026",
-      credential: "Certificate",
+      relevantSkills: [
+        "Python",
+        "TypeScript",
+        "Software Innovation",
+        "Technical Problem-Solving",
+        "Project-Based Learning",
+      ],
+      technicalLearning: {
+        heading: "Technical Learning & Innovation",
+        description:
+          "My experience at Strathmore University brought together software innovation and hands-on technical learning. Through practical projects and exposure to the @iLabAfrica innovation environment, I explored how technology-driven solutions are shaped.",
+        groups: [
+          {
+            label: "PRACTICAL LEARNING",
+            items: ["Practical software development projects"],
+          },
+          {
+            label: "INNOVATION EXPERIENCE",
+            items: [
+              "Learning and working on projects in the @iLabAfrica environment",
+              "Technical learning and innovation through project work",
+            ],
+          },
+        ],
+        projectExamples: [],
+      },
     },
+    {
+      id: "cuea",
+      institution: "The Catholic University of Eastern Africa",
+      abbreviation: "CUEA",
+      focus: "Applied Software Development",
+      date: "2025/2026",
+      experience: [
+        "Practical software development learning",
+        "Group software projects",
+        "Collaborative problem-solving",
+        "Hackathon participation",
+      ],
+    },
+    {
+  id: "ict",
+  institution: "Information and Communication Technology",
+  programme: "ICT Studies",
+  date: "Completed",
+  credential: "Certificate · awarded 4 October 2024"
+},
   ],
 };
 
@@ -35,7 +84,7 @@ export const journeyMilestones = [
     number: "01",
     stage: "Learning",
     eyebrow: "TECHNICAL EDUCATION & PROFESSIONAL DEVELOPMENT",
-    title: "Software engineering at Moringa School",
+    title: "The Learning Behind the Building",
     status: "Learning",
     date: "",
     summary: education.summary,

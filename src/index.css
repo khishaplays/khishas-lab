@@ -73,6 +73,37 @@ html body .site :is(h1, h2, h3, h4) {
   font-weight: 300;
 }
 
+html body .site h1 {
+  margin-block: 0.25em 0.4em;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+html body .site h2 {
+  margin-block: 0.3em 0.45em;
+  font-size: clamp(1.375rem, 1.8vw, 1.625rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+html body .site :is(h3, h4, h5, h6) {
+  margin-block: 0.35em 0.45em;
+  font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+html body .site p:not([class*="eyebrow"]):not([class*="label"]):not(
+    [class*="meta"]
+  ):not([class*="index"]):not([class*="number"]) {
+  font-size: 1rem;
+}
+
+html body .site :is([class*="eyebrow"], [class*="label"], [class*="meta"]) {
+  font-size: 0.8125rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

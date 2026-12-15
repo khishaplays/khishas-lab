@@ -1,8 +1,14 @@
-import { ArrowDownRight, ArrowUpRight, BookOpen, Compass, GraduationCap, Lightbulb } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDownRight, ArrowUpRight, BookOpen, ChevronDown, ChevronUp, Compass, GraduationCap, Lightbulb } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { projects } from "../data/projects";
 import { editableJourneyDetails } from "../data/journey";
+import {
+  skillsAwaitingConfirmation,
+  toolkitCategories,
+  toolkitTechnologies,
+} from "../data/toolkit";
 import "./About.css";
 
 const projectIds = ["wanderly", "scribe"];
@@ -24,22 +30,73 @@ function SectionHeading({ index, eyebrow, title, id }) {
 
 function About() {
   const education = editableJourneyDetails.education;
+  const aboutRef = useRef(null);
+  const [isStrathmoreOpen, setIsStrathmoreOpen] = useState(false);
+  const skillGroups = toolkitCategories
+    .filter((category) => category !== "All")
+    .map((category) => ({
+      category,
+      skills: toolkitTechnologies.filter(
+        (technology) => technology.category === category,
+      ),
+    }))
+    .filter(({ skills }) => skills.length > 0);
+
+  useEffect(() => {
+    aboutRef.current?.classList.add("about-reveal-ready");
+    const revealItems = aboutRef.current?.querySelectorAll(".about-reveal");
+    if (!revealItems) return undefined;
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12 },
+    );
+    revealItems.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div className="about-page">
+    <div className="about-page" ref={aboutRef}>
       <section className="about-intro" aria-labelledby="about-title">
-        <div className="about-intro-copy">
+        <div className="about-intro-copy about-reveal">
           <p className="about-eyebrow">KHISHA'S LAB / A LITTLE ABOUT ME</p>
-          <h1 id="about-title">
-            The person
-            <br />
-            behind <em>the build.</em>
-          </h1>
-          <p className="about-lede">
-            I’m Lisa LaKisha, a Software Engineer who designs and builds thoughtful
-            digital experiences, connecting intuitive interfaces with the
-            systems that power them.
-          </p>
+          <h1 id="about-title">Beyond the Code</h1>
+          <div className="about-intro-prose">
+            <p>
+              I&apos;m Lisa LaKisha, a software engineer with an interest in the
+              space where technology, creativity, and problem-solving meet.
+            </p>
+            <p>
+              What draws me to software development isn&apos;t just writing
+              code—it&apos;s understanding how things work, questioning how
+              they could work better, and building solutions that make a
+              difference.
+            </p>
+            <p>
+              My background combines software engineering and software
+              innovation, shaping how I approach projects from both a
+              technical and creative perspective.
+            </p>
+            <p>
+              Whether I&apos;m building independently or collaborating with a
+              team, I value curiosity, thoughtful execution, and the
+              opportunity to keep learning.
+            </p>
+          </div>
           <Link className="about-text-link" to="/projects">
             Explore what I’m building <ArrowDownRight size={17} />
           </Link>
@@ -57,25 +114,50 @@ function About() {
       <section className="about-section about-story" aria-labelledby="story-title">
         <SectionHeading
           index="01"
-          eyebrow="THE BEGINNING"
-          title="My story"
+          eyebrow="HOW I THINK & BUILD"
+          title="Curiosity, made practical"
         />
-        <div className="about-section-copy">
-          <h2 id="story-title">From clear interfaces to dependable systems.</h2>
+        <div className="about-philosophy-intro about-section-copy about-reveal">
+          <h2 id="story-title">Understand the problem, then shape a useful solution.</h2>
           <p>
-            My work spans React interfaces, Flask-backed applications, and
-            Python developer tools. I focus on understanding how each part
-            fits together—from the experience a user sees to the data and
-            services behind it.
+            I keep learning through the work, think carefully about the
+            experience and system design, and balance creative ideas with
+            practical implementation.
           </p>
+        </div>
+        <div className="about-principles about-reveal">
+          <article className="about-principle">
+            <span className="about-principle-icon">
+              <Compass size={20} strokeWidth={1.6} aria-hidden="true" />
+            </span>
+            <span className="about-principle-number">01 / EXPLORE</span>
+            <h3>Stay curious</h3>
+            <p>Ask how things work and keep learning as the project evolves.</p>
+          </article>
+          <article className="about-principle">
+            <span className="about-principle-icon">
+              <Lightbulb size={20} strokeWidth={1.6} aria-hidden="true" />
+            </span>
+            <span className="about-principle-number">02 / SOLVE</span>
+            <h3>Make the problem clear</h3>
+            <p>Break a challenge down before choosing a practical next step.</p>
+          </article>
+          <article className="about-principle">
+            <span className="about-principle-icon">
+              <BookOpen size={20} strokeWidth={1.6} aria-hidden="true" />
+            </span>
+            <span className="about-principle-number">03 / BUILD</span>
+            <h3>Balance idea and implementation</h3>
+            <p>Use thoughtful design to turn creative direction into working software.</p>
+          </article>
         </div>
       </section>
 
-      <section className="about-section about-education" aria-labelledby="education-title">
+      <section className="about-section about-education about-reveal" aria-labelledby="education-title">
         <SectionHeading
           index="02"
           eyebrow="EDUCATION & CREDENTIALS"
-          title="Technical Education & Professional Development"
+          title="The Learning Behind the Building"
           id="education-title"
         />
         <p className="about-education-summary">{education.summary}</p>
@@ -83,24 +165,36 @@ function About() {
           {education.records.map((record) => (
             <article className="about-education-card" key={record.id}>
               <div className="about-education-icon">
-                {record.id === "moringa" ? (
-                  <GraduationCap size={25} strokeWidth={1.5} aria-hidden="true" />
-                ) : (
-                  <BookOpen size={25} strokeWidth={1.5} aria-hidden="true" />
-                )}
+                <GraduationCap size={25} strokeWidth={1.5} aria-hidden="true" />
               </div>
               <div>
+                {record.focus && (
+                  <p className="about-education-focus-label">
+                    DESCRIPTIVE FOCUS
+                  </p>
+                )}
                 <h3 className="about-education-programme">
-                  {record.programme}
+                  {record.programme || record.focus}
                 </h3>
                 <p className="about-education-institution">
                   {record.institution}
+                  {record.abbreviation && ` (${record.abbreviation})`}
                 </p>
                 <p className="about-education-date">{record.date}</p>
                 {record.credential && (
                   <p className="about-education-credential">
                     {record.credential}
                   </p>
+                )}
+                {record.relevantSkills && (
+                  <>
+                    <p className="about-education-label">RELEVANT SKILLS</p>
+                    <ul className="about-learning-areas">
+                      {record.relevantSkills.map((skill) => (
+                        <li key={skill}>{skill}</li>
+                      ))}
+                    </ul>
+                  </>
                 )}
                 {record.learningAreas && (
                   <>
@@ -114,69 +208,177 @@ function About() {
                     </ul>
                   </>
                 )}
+                {record.experience && (
+                  <>
+                    <p className="about-education-label">
+                      EXPERIENCE INCLUDES
+                    </p>
+                    <ul className="about-learning-areas">
+                      {record.experience.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {record.technicalLearning && (
+                  <div className="about-strathmore-learning">
+                    <button
+                      className="about-education-expand"
+                      type="button"
+                      aria-expanded={isStrathmoreOpen}
+                      aria-controls="strathmore-technical-learning"
+                      onClick={() => setIsStrathmoreOpen((open) => !open)}
+                    >
+                      <span>{record.technicalLearning.heading}</span>
+                      {isStrathmoreOpen ? (
+                        <ChevronUp size={17} aria-hidden="true" />
+                      ) : (
+                        <ChevronDown size={17} aria-hidden="true" />
+                      )}
+                    </button>
+                    <div
+                      className="about-strathmore-details"
+                      id="strathmore-technical-learning"
+                      hidden={!isStrathmoreOpen}
+                    >
+                      <p>{record.technicalLearning.description}</p>
+                      {record.technicalLearning.groups.map((group) => (
+                        <div key={group.label}>
+                          <p className="about-education-label">{group.label}</p>
+                          <ul className="about-learning-areas">
+                            {group.items.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="about-section about-philosophy" aria-labelledby="philosophy-title">
+      <section
+        className="about-section about-philosophy"
+        id="group-work"
+        aria-labelledby="work-title"
+      >
         <SectionHeading
           index="03"
-          eyebrow="HOW I APPROACH THE WORK"
-          title="Engineering philosophy"
+          eyebrow="HOW I WORK"
+          title="Collaboration in practice"
         />
-        <div className="about-philosophy-intro">
-          <h2 id="philosophy-title">
-            Understand the problem.
-            <br />
-            Make the next step clear.
-          </h2>
+        <div className="about-philosophy-intro about-reveal">
+          <h2 id="work-title">Contributing through shared workflows.</h2>
           <p>
-            I aim to make software easier to reason about—for the people using
-            it and for the people building it.
+            In group software projects, I use Jira to coordinate tasks and
+            GitHub to work within shared development workflows.
           </p>
         </div>
-        <div className="about-principles">
+        <div className="about-principles about-work-principles about-reveal">
+          <article className="about-principle">
+            <span className="about-principle-icon">
+              <BookOpen size={20} strokeWidth={1.6} aria-hidden="true" />
+            </span>
+            <span className="about-principle-number">01 / COORDINATE</span>
+            <h3>Organize tasks in Jira</h3>
+            <p>
+              Keep shared work visible by coordinating tasks as part of a
+              group project.
+            </p>
+          </article>
           <article className="about-principle">
             <span className="about-principle-icon">
               <Compass size={20} strokeWidth={1.6} aria-hidden="true" />
             </span>
-            <span className="about-principle-number">01 / ORIENT</span>
-            <h3>Start with the real question</h3>
+            <span className="about-principle-number">02 / CONTRIBUTE</span>
+            <h3>Work with GitHub</h3>
             <p>
-              Get clear on the problem and the people it affects before
-              reaching for a solution.
+              Use shared repositories as part of a collaborative development
+              workflow.
             </p>
           </article>
           <article className="about-principle">
             <span className="about-principle-icon">
               <Lightbulb size={20} strokeWidth={1.6} aria-hidden="true" />
             </span>
-            <span className="about-principle-number">02 / BUILD</span>
-            <h3>Keep the pieces understandable</h3>
+            <span className="about-principle-number">03 / COMMUNICATE</span>
+            <h3>Keep contributions aligned</h3>
             <p>
-              Give components and system layers clear responsibilities, then
-              make their connections explicit.
-            </p>
-          </article>
-          <article className="about-principle">
-            <span className="about-principle-icon">
-              <BookOpen size={20} strokeWidth={1.6} aria-hidden="true" />
-            </span>
-            <span className="about-principle-number">03 / REFLECT</span>
-            <h3>Learn from each iteration</h3>
-            <p>
-              Treat questions, feedback, and unexpected behavior as useful
-              information for the next pass.
+              Share updates with teammates while contributing to the project’s
+              common goals.
             </p>
           </article>
         </div>
+        <Link className="about-text-link about-work-link" to="/projects">
+          Explore the project workbench <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
       </section>
 
-      <section className="about-section about-building" aria-labelledby="building-title">
+      <section className="about-section about-skills about-reveal" aria-labelledby="skills-title">
         <SectionHeading
           index="04"
+          eyebrow="SKILLS IN PRACTICE"
+          title="Tools and ideas I work with"
+          id="skills-title"
+        />
+        <p className="about-skills-intro">
+          These skills are supported by project data, coursework, or the
+          collaborative experience described above.
+        </p>
+        <div className="about-skill-groups">
+          {skillGroups.map(({ category, skills }) => (
+            <details className="about-skill-group" key={category}>
+              <summary>
+                <span>{category}</span>
+                <span>{skills.length} skills</span>
+              </summary>
+              <ul className="about-skill-tags">
+                {skills.map((skill) => (
+                  <li key={skill.id}>{skill.name}</li>
+                ))}
+              </ul>
+            </details>
+          ))}
+          <details className="about-skill-group about-suggested-skills">
+            <summary>
+              <span>Suggested skills — awaiting confirmation</span>
+              <span>{skillsAwaitingConfirmation.length} groups</span>
+            </summary>
+            <p>
+              These suggestions are not presented as confirmed experience.
+              Confirm them before adding them to the Toolkit.
+            </p>
+            <div className="about-suggested-groups">
+              {skillsAwaitingConfirmation.map(({ category, skills }) => (
+                <div key={category}>
+                  <h3>{category}</h3>
+                  <ul className="about-skill-tags">
+                    {skills.map((skill) => (
+                      <li key={skill}>{skill}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+        </div>
+        <div className="about-skills-links">
+          <Link className="about-text-link" to="/skills">
+            Explore the Toolkit <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+          <Link className="about-text-link" to="/contact">
+            Get in touch <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      <section className="about-section about-building about-reveal" aria-labelledby="building-title">
+        <SectionHeading
+          index="05"
           eyebrow="ON THE WORKBENCH"
           title="Currently building"
         />
@@ -229,7 +431,7 @@ function About() {
         </div>
       </section>
 
-      <section className="about-cta" aria-labelledby="about-cta-title">
+      <section className="about-cta about-reveal" aria-labelledby="about-cta-title">
         <div>
           <p className="about-eyebrow">NEXT, LET’S MAKE SOMETHING</p>
           <h2 id="about-cta-title">
@@ -239,6 +441,9 @@ function About() {
           </h2>
         </div>
         <div className="about-cta-links">
+          <Link className="about-cta-secondary" to="/skills">
+            Explore the Toolkit <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
           <Link className="about-cta-primary" to="/projects">
             Explore my projects <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
