@@ -20,7 +20,7 @@
     linear-gradient(90deg, rgba(44, 25, 19, 0.025) 1px, transparent 1px),
     var(--cream-light);
   background-size: 32px 32px;
-  border-bottom: 1px solid rgba(44, 25, 19, 0.16);
+  border-bottom: 1px solid var(--border);
 }
 
 .toolkit-intro-copy {
@@ -112,7 +112,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border-bottom: 1px solid rgba(44, 25, 19, 0.18);
+  border-bottom: 1px solid var(--border);
 }
 
 .toolkit-filters {
@@ -123,7 +123,7 @@
 
 .toolkit-filter {
   padding: 9px 16px;
-  border: 1px solid rgba(44, 25, 19, 0.2);
+  border: 1px solid var(--border);
   border-radius: 999px;
   background: transparent;
   color: var(--espresso);
@@ -167,7 +167,7 @@
   align-items: flex-start;
   justify-content: center;
   gap: 5px;
-  border: 1px solid rgba(44, 25, 19, 0.15);
+  border: 1px solid var(--border);
   border-radius: 5px;
   background: var(--paper);
   color: var(--espresso);
@@ -186,7 +186,7 @@
 
 .toolkit-technology-button[aria-pressed="true"] {
   border-color: var(--mocha);
-  background: #ead7c2;
+  background: #e2cbb2;
   box-shadow: inset 3px 0 0 var(--caramel);
 }
 
@@ -204,7 +204,7 @@
 .toolkit-detail {
   min-height: 100%;
   padding: clamp(24px, 4vw, 38px);
-  border: 1px solid rgba(44, 25, 19, 0.16);
+  border: 1px solid var(--border);
   border-radius: 5px;
   background:
     repeating-linear-gradient(
@@ -213,7 +213,7 @@
       transparent 35px,
       rgba(44, 25, 19, 0.045) 36px
     ),
-    rgba(247, 234, 217, 0.72);
+    rgba(239, 222, 204, 0.82);
 }
 
 .toolkit-detail-topline {
@@ -256,7 +256,7 @@
 .toolkit-related-projects {
   margin-top: 30px;
   padding-top: 20px;
-  border-top: 1px solid rgba(44, 25, 19, 0.16);
+  border-top: 1px solid var(--border);
 }
 
 .toolkit-related-projects h4 {
@@ -278,7 +278,7 @@
   padding: 9px 12px;
   align-items: center;
   gap: 8px;
-  border: 1px solid rgba(44, 25, 19, 0.2);
+  border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--espresso);
   font-size: 0.76rem;
@@ -287,7 +287,7 @@
 
 .toolkit-project-link:hover {
   border-color: var(--mocha);
-  background: rgba(223, 194, 164, 0.36);
+  background: rgba(230, 216, 202, 0.36);
 }
 
 .toolkit-project-references {
@@ -323,8 +323,8 @@
 
 .toolkit-exploring {
   padding: 28px;
-  border: 1px dashed rgba(112, 71, 55, 0.45);
-  background: rgba(247, 234, 217, 0.58);
+  border: 1px dashed rgba(128, 81, 55, 0.45);
+  background: rgba(239, 222, 204, 0.68);
 }
 
 .toolkit-exploring > p:last-child {
@@ -346,7 +346,7 @@
 .toolkit-exploring-list li {
   padding: 7px 12px;
   border-radius: 999px;
-  background: rgba(173, 118, 87, 0.13);
+  background: rgba(182, 139, 108, 0.13);
   font-size: 0.8rem;
 }
 
@@ -357,7 +357,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border-top: 1px solid rgba(44, 25, 19, 0.18);
+  border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 0.65rem;
   letter-spacing: 0.11em;

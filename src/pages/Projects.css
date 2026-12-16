@@ -75,7 +75,7 @@
   align-items: center;
   gap: 20px;
   padding-bottom: 22px;
-  border-bottom: 1px solid rgba(44, 25, 19, 0.2);
+  border-bottom: 1px solid var(--border);
   margin-bottom: 35px;
 }
 
@@ -86,7 +86,7 @@
 }
 
 .workbench-filters button {
-  border: 1px solid rgba(44, 25, 19, 0.2);
+  border: 1px solid var(--border);
   border-radius: 50px;
   background: transparent;
   color: var(--espresso);
@@ -127,7 +127,7 @@
   overflow: hidden;
   border-radius: 12px;
   background: var(--paper);
-  border: 1px solid rgba(44, 25, 19, 0.12);
+  border: 1px solid var(--border);
   transition: transform 0.25s, box-shadow 0.25s;
 }
 
@@ -144,14 +144,14 @@
 .workbench-card-art {
   min-height: 245px;
   padding: 25px;
-  background: #dcc4ab;
+  background: #d2b798;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
 .workbench-card:nth-child(2n) .workbench-card-art {
-  background: #d6c0b5;
+  background: #c9ab9d;
 }
 
 .workbench-card-art > span,
@@ -185,7 +185,7 @@
 
 .wanderly-preview {
   background:
-    radial-gradient(ellipse at 86% 22%, rgba(255, 249, 235, 0.65), transparent 34%),
+    radial-gradient(ellipse at 86% 22%, rgba(245, 228, 213, 0.65), transparent 34%),
     linear-gradient(135deg, #ddc5a8, #c8b296);
   color: #38281f;
 }
@@ -208,7 +208,7 @@
   width: 30px;
   height: 30px;
   place-items: center;
-  border: 1px solid rgba(56, 40, 31, 0.35);
+  border: 1px solid rgba(87, 60, 44, 0.35);
   border-radius: 50%;
   font-family: var(--font-heading);
   font-size: 1rem;
@@ -243,9 +243,9 @@
   align-items: center;
   gap: 8px;
   padding: 8px 11px;
-  border: 1px solid rgba(56, 40, 31, 0.2);
+  border: 1px solid rgba(87, 60, 44, 0.2);
   border-radius: 999px;
-  background: rgba(255, 249, 235, 0.45);
+  background: rgba(230, 216, 202, 0.62);
   font-size: 0.7rem;
   white-space: nowrap;
 }
@@ -260,9 +260,9 @@
   position: relative;
   z-index: 1;
   padding: 12px 14px;
-  border: 1px solid rgba(56, 40, 31, 0.13);
+  border: 1px solid rgba(87, 60, 44, 0.13);
   border-radius: 10px;
-  background: rgba(255, 249, 235, 0.7);
+  background: rgba(245, 228, 213, 0.82);
 }
 
 .wanderly-discovery > span {
@@ -354,7 +354,7 @@
 .workbench-card:hover .wanderly-discovery,
 .workbench-card:focus-within .wanderly-discovery {
   border-color: rgba(112, 82, 57, 0.35);
-  background: rgba(255, 249, 235, 0.86);
+  background: rgba(245, 228, 213, 0.96);
 }
 
 .workbench-card:hover .scribe-terminal,
@@ -373,7 +373,7 @@
   padding: 6px 10px;
   border: 1px solid rgba(112, 82, 57, 0.2);
   border-radius: 999px;
-  background: rgba(173, 118, 87, 0.08);
+  background: rgba(182, 139, 108, 0.08);
   color: var(--espresso);
   font-size: 0.68rem;
   line-height: 1.35;
@@ -442,7 +442,7 @@
 }
 
 .workbench-tags span {
-  background: rgba(173, 118, 87, 0.13);
+  background: rgba(182, 139, 108, 0.13);
   padding: 7px 12px;
   border-radius: 30px;
   font-size: 0.75rem;
@@ -451,7 +451,7 @@
 .workbench-open {
   width: 100%;
   border: 0;
-  border-top: 1px solid rgba(44, 25, 19, 0.15);
+  border-top: 1px solid var(--border);
   padding: 18px 0 0;
   background: transparent;
   display: flex;
@@ -511,7 +511,7 @@
 .workbench-dialog-note {
   padding: 12px 14px;
   border-left: 3px solid var(--caramel);
-  background: rgba(173, 118, 87, 0.08);
+  background: rgba(182, 139, 108, 0.08);
 }
 
 .workbench-dialog-note strong {
@@ -549,7 +549,7 @@
 }
 
 .workbench-live {
-  border: 1px solid rgba(44, 25, 19, 0.25);
+  border: 1px solid var(--border);
   background: transparent;
   color: var(--espresso);
 }
@@ -559,8 +559,8 @@
   max-width: 100%;
   margin: 0;
   padding: 24px;
-  border: 1px dashed rgba(44, 25, 19, 0.25);
-  background: rgba(247, 234, 217, 0.65);
+  border: 1px dashed var(--border);
+  background: rgba(239, 222, 204, 0.74);
   color: var(--muted);
   line-height: 1.7;
   overflow-wrap: anywhere;
@@ -569,13 +569,13 @@
 .workbench-archive-message code {
   padding: 2px 6px;
   border-radius: 4px;
-  background: rgba(173, 118, 87, 0.14);
+  background: rgba(182, 139, 108, 0.14);
   color: var(--espresso);
   overflow-wrap: anywhere;
 }
 
 .workbench-archive-error {
-  border-color: rgba(112, 71, 55, 0.55);
+  border-color: rgba(128, 81, 55, 0.55);
 }
 
 .workbench-archive-error p {
@@ -598,11 +598,11 @@
 }
 
 .workbench-archive-art {
-  background: #e5d3bf;
+  background: #d8c3ab;
 }
 
 .workbench-archive-card:nth-child(2n) .workbench-archive-art {
-  background: #d6c0b5;
+  background: #c9ab9d;
 }
 
 .workbench-archive-art .workbench-art-title h3 {

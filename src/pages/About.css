@@ -1,6 +1,6 @@
 .about-page {
-  --about-line: rgba(44, 25, 19, 0.16);
-  --about-paper: rgba(247, 234, 217, 0.78);
+  --about-line: var(--border);
+  --about-paper: rgba(239, 222, 204, 0.86);
   background: var(--cream-light);
   color: var(--espresso);
 }
@@ -119,7 +119,7 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  border: 1px dashed rgba(112, 71, 55, 0.5);
+  border: 1px dashed rgba(128, 81, 55, 0.5);
   background: var(--about-paper);
   box-shadow: 0 18px 40px rgba(44, 25, 19, 0.07);
   transform: rotate(2deg);
@@ -261,7 +261,7 @@
   height: 44px;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgba(112, 71, 55, 0.3);
+  border: 1px solid rgba(128, 81, 55, 0.3);
   border-radius: 50%;
   color: var(--mocha);
 }
@@ -331,7 +331,7 @@
 .about-learning-areas li {
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(173, 118, 87, 0.12);
+  background: rgba(182, 139, 108, 0.12);
   color: var(--espresso);
   font-size: 0.72rem;
 }
@@ -446,9 +446,9 @@
 
 .about-skill-tags li {
   padding: 6px 10px;
-  border: 1px solid rgba(112, 71, 55, 0.18);
+  border: 1px solid rgba(128, 81, 55, 0.18);
   border-radius: 999px;
-  background: rgba(223, 194, 164, 0.18);
+  background: rgba(230, 216, 202, 0.18);
   color: var(--mocha);
   font-size: 0.8rem;
 }
@@ -513,7 +513,7 @@
 }
 
 .about-philosophy {
-  background: rgba(223, 194, 164, 0.17);
+  background: rgba(230, 216, 202, 0.17);
 }
 
 .about-philosophy-intro {
@@ -626,7 +626,7 @@
 }
 
 .about-project-card:hover {
-  border-color: rgba(112, 71, 55, 0.38);
+  border-color: rgba(128, 81, 55, 0.38);
   box-shadow: 0 16px 34px rgba(44, 25, 19, 0.09);
   transform: translateY(-5px);
 }
@@ -663,7 +663,7 @@
 .about-project-tags span {
   padding: 5px 9px;
   border-radius: 999px;
-  background: rgba(173, 118, 87, 0.12);
+  background: rgba(182, 139, 108, 0.12);
   font-size: 0.64rem;
 }
 
@@ -693,7 +693,7 @@
 }
 
 .about-cta .about-eyebrow {
-  color: var(--latte);
+  color: #d0a788;
 }
 
 .about-cta h2 {

@@ -13,7 +13,7 @@
   grid-template-columns: minmax(0, 1fr) 230px;
   align-items: center;
   gap: 8%;
-  border-bottom: 1px solid rgba(44, 25, 19, 0.16);
+  border-bottom: 1px solid var(--border);
   background:
     linear-gradient(rgba(44, 25, 19, 0.025) 1px, transparent 1px),
     linear-gradient(90deg, rgba(44, 25, 19, 0.025) 1px, transparent 1px),
@@ -82,8 +82,8 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  border: 1px dashed rgba(112, 71, 55, 0.5);
-  background: rgba(247, 234, 217, 0.82);
+  border: 1px dashed rgba(128, 81, 55, 0.5);
+  background: rgba(239, 222, 204, 0.9);
   box-shadow: 0 16px 34px rgba(44, 25, 19, 0.07);
   transform: rotate(2deg);
   transition: transform 200ms ease, box-shadow 200ms ease;
@@ -114,7 +114,7 @@
 
 .contact-note-rule {
   width: 100%;
-  border-top: 1px solid rgba(44, 25, 19, 0.16);
+  border-top: 1px solid var(--border);
 }
 
 .contact-content {
@@ -165,7 +165,7 @@
   padding: 20px;
   align-items: center;
   gap: 14px;
-  border: 1px solid rgba(44, 25, 19, 0.15);
+  border: 1px solid var(--border);
   border-radius: 5px;
   background: var(--paper);
   transition:
@@ -176,7 +176,7 @@
 
 .contact-method:hover {
   transform: translateY(-3px);
-  border-color: rgba(112, 71, 55, 0.42);
+  border-color: rgba(128, 81, 55, 0.42);
   box-shadow: 0 10px 24px rgba(44, 25, 19, 0.08);
 }
 
@@ -186,7 +186,7 @@
   height: 42px;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgba(112, 71, 55, 0.3);
+  border: 1px solid rgba(128, 81, 55, 0.3);
   border-radius: 50%;
   color: var(--mocha);
 }
@@ -228,7 +228,7 @@
 
 .contact-collaboration {
   padding: 35px;
-  border: 1px solid rgba(44, 25, 19, 0.14);
+  border: 1px solid var(--border);
   background:
     repeating-linear-gradient(
       to bottom,
@@ -236,7 +236,7 @@
       transparent 38px,
       rgba(44, 25, 19, 0.04) 39px
     ),
-    rgba(247, 234, 217, 0.6);
+    rgba(239, 222, 204, 0.72);
 }
 
 .contact-section-intro {
@@ -259,7 +259,7 @@
   grid-template-columns: 35px minmax(0, 1fr) 20px;
   align-items: center;
   gap: 12px;
-  border-top: 1px solid rgba(44, 25, 19, 0.13);
+  border-top: 1px solid var(--border);
   color: var(--espresso);
   font-family: var(--font-heading);
   font-size: 1rem;
@@ -283,7 +283,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 28px;
-  border-top: 1px solid rgba(44, 25, 19, 0.18);
+  border-top: 1px solid var(--border);
 }
 
 .contact-next-step h2 {

@@ -1,16 +1,57 @@
-# React + Vite
+# Khisha’s Lab
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Khisha’s Lab is Lisa Lakisha’s personal software engineering portfolio. It brings together her background, projects, technical skills, learning notes, and professional interests.
 
-Currently, two official plugins are available:
+## About me
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+I’m Lisa Lakisha, a software engineering graduate interested in building practical, meaningful software solutions. I enjoy clear problem-solving and creating thoughtful digital experiences.
 
-## React Compiler
+## Portfolio
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Home** — Introduction, selected projects, and a preview of the Toolkit.
+- **About** — Background, education, working approach, and skills.
+- **Workbench** — An interactive catalogue of projects, with filters and project details.
+- **Toolkit** — Technologies and development practices connected to the portfolio and its projects.
+- **Journal** — Technical notes and reflections on frontend, backend, full-stack, and developer-tool work.
+- **Journey** — Education, project milestones, and ongoing development.
+- **Contact** — Ways to get in touch and areas of professional interest.
 
-## Expanding the ESLint configuration
+## Technologies
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The portfolio is built with:
+
+- React and JavaScript
+- React Router
+- CSS
+- Vite
+- Lucide React icons
+- ESLint for linting
+
+## Featured projects
+
+- **[Wanderly](https://github.com/khishaplays/wanderly)** — An evolving full-stack travel discovery platform for exploring destinations across Kenya. Its trip-planning experience is still in progress. Built with React, JavaScript, Python, FastAPI, and PostgreSQL. [Live deployment](https://wanderly-omega-ecru.vercel.app).
+- **[Scribe](https://github.com/khishaplays/Scribe)** — A Python command-line developer activity tracker for organizing projects, recording coding sessions, and reviewing activity. The project is in active development.
+- **[Mocha Desk](https://github.com/khishaplays/MochaDesk)** — A Chrome new-tab workspace with productivity tools and a warm interface. The project is being tested.
+
+## Getting started
+
+Clone the repository, install dependencies, and start the local development server:
+
+```bash
+git clone https://github.com/khishaplays/khishas-lab.git
+cd khishas-lab
+npm install
+npm run dev
+```
+
+Run a production build with `npm run build`, or check the code with `npm run lint`.
+
+## Live portfolio
+
+A public deployment URL for Khisha’s Lab is not currently configured in the repository.
+
+## Connect
+
+- **GitHub:** [github.com/khishaplays](https://github.com/khishaplays)
+- **Email:** [lakhishaloud028@gmail.com](mailto:lakhishaloud028@gmail.com)
+- **LinkedIn:** No profile URL is currently configured in the portfolio.
