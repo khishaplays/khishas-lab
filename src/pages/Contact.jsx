@@ -1,13 +1,15 @@
+import { useRef } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
+  BriefcaseBusiness,
   Code2,
-  Compass,
   Coffee,
   Mail,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import useScrollReveal from "../hooks/useScrollReveal";
 import { collaborationAreas, contactDetails } from "../data/contact";
 import "./Contact.css";
 
@@ -23,7 +25,7 @@ function ContactMethod({
     : { href };
 
   return (
-    <a className="contact-method" {...linkProps}>
+    <a className="contact-method scroll-reveal" {...linkProps}>
       <span className="contact-method-icon">
         <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
       </span>
@@ -41,6 +43,9 @@ function ContactMethod({
 }
 
 function Contact() {
+  const contactRef = useRef(null);
+  useScrollReveal(contactRef);
+
   const configuredMethods = [
     {
       key: "github",
@@ -57,7 +62,7 @@ function Contact() {
             href: contactDetails.linkedin,
             label: "LinkedIn",
             description: "View my professional profile.",
-            icon: Compass,
+            icon: BriefcaseBusiness,
             external: true,
           },
         ]
@@ -76,8 +81,8 @@ function Contact() {
   ];
 
   return (
-    <div className="contact-page">
-      <header className="contact-intro">
+    <div className="contact-page" ref={contactRef}>
+      <header className="contact-intro scroll-reveal">
         <div className="contact-intro-copy">
           <p className="contact-eyebrow">KHISHA'S LAB / OPEN CHANNEL</p>
           <h1>
@@ -111,7 +116,7 @@ function Contact() {
           className="contact-section"
           aria-labelledby="contact-methods-title"
         >
-          <div className="contact-section-heading">
+          <div className="contact-section-heading scroll-reveal">
             <span className="contact-section-index">01</span>
             <div>
               <p className="contact-eyebrow">VERIFIED WAYS TO CONNECT</p>
@@ -120,8 +125,8 @@ function Contact() {
           </div>
 
           <div className="contact-methods">
-            {configuredMethods.map((method) => (
-              <ContactMethod key={method.key} {...method} />
+            {configuredMethods.map(({ key, ...method }) => (
+              <ContactMethod key={key} {...method} />
             ))}
           </div>
           {!contactDetails.email && !contactDetails.linkedin && (
@@ -133,7 +138,7 @@ function Contact() {
         </section>
 
         <section
-          className="contact-section contact-collaboration"
+          className="contact-section contact-collaboration scroll-reveal"
           aria-labelledby="collaboration-title"
         >
           <div className="contact-section-heading">
@@ -159,7 +164,7 @@ function Contact() {
         </section>
 
         <section
-          className="contact-next-step"
+          className="contact-next-step scroll-reveal"
           aria-labelledby="contact-next-title"
         >
           <div>
@@ -169,10 +174,6 @@ function Contact() {
           <div className="contact-next-links">
             <Link to="/projects">
               Explore the Workbench <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-            <Link to="/journal">
-              Read the Engineering Journal{" "}
-              <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </section>

@@ -1,6 +1,6 @@
 const education = {
   summary:
-    "My background combines software engineering and software innovation, bringing together technical problem-solving, creative thinking, and a practical approach to building meaningful digital solutions. At The Catholic University of Eastern Africa, my experience has included practical software development learning, group software projects, collaborative problem-solving, and hackathon participation.",
+    "Software engineering at Moringa School gave me the practical foundation: Python, JavaScript, React, APIs, databases and the Git workflow behind real team projects. Software innovation taught me to ask what is worth building. Together with group projects and hackathons at The Catholic University of Eastern Africa, they shaped how I build: carefully, collaboratively and with the user in mind.",
   records: [
    {
   id: "moringa",
@@ -8,6 +8,8 @@ const education = {
   programme: "Software Engineering",
   date: "May 2026 – December 2026",
   credential: "Certificate · awarded 4 December 2026",
+  description:
+    "Hands-on training in Python, JavaScript, React, APIs, databases and collaborative development with Git and GitHub.",
   learningAreas: [
     "Computer Science Fundamentals",
     "Front-end Engineering",
@@ -87,8 +89,8 @@ export const journeyMilestones = [
     title: "The Learning Behind the Building",
     status: "Learning",
     date: "",
-    summary: education.summary,
-    details: education.summary,
+    summary:
+      "Software engineering, software innovation, group projects and hackathons shaped my learning.",
     projectIds: ["wanderly", "scribe", "mocha-desk", "task-manager"],
   },
   {
@@ -131,7 +133,7 @@ export const journeyMilestones = [
     summary:
       "The project archive and this portfolio continue to develop alongside the featured projects.",
     details:
-      "Current project data records Wanderly as Evolving, Scribe as Building, Mocha Desk as Testing, and Task Management System as Reviewing. The portfolio's Engineering Journal and Toolkit provide places to document technical notes and the technologies associated with this work.",
+      "Current project data records Wanderly as Evolving, Scribe as Building, Mocha Desk as Testing, and Task Management System as Reviewing.",
     projectIds: ["wanderly", "scribe", "mocha-desk", "task-manager"],
     portfolioUrl: "https://github.com/khishaplays/khishas-lab",
   },

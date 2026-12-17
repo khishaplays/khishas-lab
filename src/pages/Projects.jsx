@@ -2,6 +2,7 @@ import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { ArrowUpRight, ArrowRight, X, Code2 } from "lucide-react";
 
 import { projects } from "../data/projects";
+import useScrollReveal from "../hooks/useScrollReveal";
 import "./Projects.css";
 
 const githubReposUrl =
@@ -33,6 +34,7 @@ function Projects() {
   const [retryCount, setRetryCount] = useState(0);
   const dialogRef = useRef(null);
   const openerRef = useRef(null);
+  const workbenchRef = useRef(null);
 
   const visibleProjects =
     filter === "All"
@@ -60,6 +62,11 @@ function Projects() {
       !featuredRepositoryKeys.has(repositoryName)
     );
   });
+  const revealRefreshKey = `${filter}:${githubStatus}:${archiveRepos
+    .map((repo) => repo.id)
+    .join(",")}`;
+
+  useScrollReveal(workbenchRef, revealRefreshKey);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -186,9 +193,9 @@ function Projects() {
   }, [selected]);
 
   return (
-    <section className="workbench">
+    <section className="workbench" ref={workbenchRef}>
       {/* PAGE INTRODUCTION */}
-      <div className="workbench-intro">
+      <div className="workbench-intro scroll-reveal">
         <p className="workbench-label">KHISHA'S LAB / THE PROJECT ARCHIVE</p>
 
         <h1>
@@ -201,7 +208,7 @@ function Projects() {
         </p>
       </div>
 
-      <div className="workbench-controls">
+      <div className="workbench-controls scroll-reveal">
         <div
           className="workbench-filters"
           role="group"
@@ -230,7 +237,7 @@ function Projects() {
           className="workbench-featured"
           aria-labelledby="featured-title"
         >
-          <div className="workbench-section-heading">
+          <div className="workbench-section-heading scroll-reveal">
             <div>
               <p className="workbench-label">HAND-PICKED / IN PROGRESS</p>
               <h2 id="featured-title">Featured Builds</h2>
@@ -242,7 +249,10 @@ function Projects() {
 
           <div className="workbench-grid">
             {featuredProjects.map((project) => (
-              <article className="workbench-card" key={project.id}>
+              <article
+                className="workbench-card scroll-reveal"
+                key={project.id}
+              >
                 {project.id === "wanderly" ? (
                   <div
                     className="workbench-card-art workbench-featured-art wanderly-preview"
@@ -356,7 +366,7 @@ function Projects() {
           className="workbench-playground"
           aria-labelledby="playground-title"
         >
-          <div className="workbench-section-heading">
+          <div className="workbench-section-heading scroll-reveal">
             <div>
               <p className="workbench-label">LEARNING / PRACTICE</p>
               <h2 id="playground-title">The Playground</h2>
@@ -369,7 +379,7 @@ function Projects() {
           <div className="workbench-grid workbench-playground-grid">
             {playgroundProjects.map((project) => (
               <article
-                className="workbench-card workbench-playground-card"
+                className="workbench-card workbench-playground-card scroll-reveal"
                 key={project.id}
               >
                 <div className="workbench-card-art">
@@ -418,7 +428,7 @@ function Projects() {
       )}
 
       <section className="workbench-archive" aria-labelledby="archive-title">
-        <div className="workbench-section-heading">
+        <div className="workbench-section-heading scroll-reveal">
           <div>
             <p className="workbench-label">FROM GITHUB / TOPIC: PORTFOLIO</p>
             <h2 id="archive-title">Portfolio Archive</h2>
@@ -431,13 +441,16 @@ function Projects() {
         </div>
 
         {githubStatus === "loading" && (
-          <p className="workbench-archive-message" role="status">
+          <p className="workbench-archive-message scroll-reveal" role="status">
             Checking GitHub for portfolio-tagged projects…
           </p>
         )}
 
         {githubStatus === "error" && (
-          <div className="workbench-archive-message workbench-archive-error" role="alert">
+          <div
+            className="workbench-archive-message workbench-archive-error scroll-reveal"
+            role="alert"
+          >
             <p>Couldn’t load the GitHub portfolio archive. {githubError}</p>
             <button
               className="workbench-retry"
@@ -450,7 +463,9 @@ function Projects() {
         )}
 
         {githubStatus === "success" && archiveRepos.length === 0 && (
-          <p className="workbench-archive-message">
+          <p
+            className="workbench-archive-message workbench-archive-empty scroll-reveal"
+          >
             No additional repositories are tagged <code>portfolio</code> yet.
             Add that topic to a public, non-fork, non-archived repository to
             include it here.
@@ -461,7 +476,7 @@ function Projects() {
           <div className="workbench-grid workbench-archive-grid">
             {archiveRepos.map((repo) => (
               <article
-                className="workbench-card workbench-archive-card"
+                className="workbench-card workbench-archive-card scroll-reveal"
                 key={repo.id}
               >
                 <div className="workbench-card-art workbench-archive-art">

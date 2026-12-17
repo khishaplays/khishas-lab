@@ -5,6 +5,18 @@
   color: var(--espresso);
 }
 
+.site:has(.contact-page)::before {
+  top: 17vh;
+  right: 7vw;
+  left: auto;
+}
+
+.site:has(.contact-page)::after {
+  bottom: 15vh;
+  left: 8vw;
+  right: auto;
+}
+
 .contact-intro {
   display: grid;
   min-height: 420px;
@@ -58,16 +70,21 @@
 
 .contact-primary-cta {
   display: inline-flex;
-  min-height: 48px;
+  min-height: var(--primary-action-height);
   margin-top: 25px;
-  padding: 0 19px;
+  padding: var(--primary-action-padding);
   align-items: center;
-  gap: 16px;
-  border-radius: 999px;
+  gap: var(--primary-action-gap);
+  border: 1px solid var(--espresso);
+  border-radius: var(--primary-action-radius);
   background: var(--espresso);
   color: var(--cream-light);
-  font-size: 0.84rem;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  font-size: var(--primary-action-font-size);
+  font-weight: var(--primary-action-font-weight);
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .contact-primary-cta:hover {
@@ -118,12 +135,12 @@
 }
 
 .contact-content {
-  max-width: 1000px;
+  max-width: var(--site-content-inner-max);
   margin: 0 auto;
 }
 
 .contact-section {
-  margin-top: 70px;
+  margin-top: var(--site-section-space);
 }
 
 .contact-section-heading {
@@ -172,6 +189,14 @@
     transform 180ms ease,
     border-color 180ms ease,
     box-shadow 180ms ease;
+}
+
+.contact-method:nth-child(2) {
+  --scroll-reveal-delay: 50ms;
+}
+
+.contact-method:nth-child(3) {
+  --scroll-reveal-delay: 100ms;
 }
 
 .contact-method:hover {
@@ -278,7 +303,7 @@
 
 .contact-next-step {
   display: flex;
-  margin-top: 70px;
+  margin-top: var(--site-section-space);
   padding: 35px 0 0;
   align-items: center;
   justify-content: space-between;
@@ -322,6 +347,16 @@
     padding: 55px 6% 70px;
   }
 
+  .site:has(.contact-page)::before {
+    top: 14vh;
+    right: 4vw;
+  }
+
+  .site:has(.contact-page)::after {
+    bottom: 12vh;
+    left: 4vw;
+  }
+
   .contact-intro {
     min-height: 0;
     margin: -55px -6% 0;
@@ -339,7 +374,7 @@
   }
 
   .contact-section {
-    margin-top: 55px;
+    margin-top: var(--site-section-space);
   }
 }
 
@@ -365,7 +400,7 @@
   }
 
   .contact-section {
-    margin-top: 46px;
+    margin-top: var(--site-section-space);
   }
 
   .contact-collaboration {

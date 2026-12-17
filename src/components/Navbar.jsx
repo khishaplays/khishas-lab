@@ -1,20 +1,23 @@
 import { NavLink, Link } from "react-router-dom";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const navigation = [
   { label: "Home", path: "/" },
-  { label: "About", path: "/about" },
-  { label: "Workbench", path: "/projects" },
-  { label: "Toolkit", path: "/skills" },
-  { label: "Journal", path: "/journal" },
-  { label: "Journey", path: "/journey" },
+  { label: "Projects", path: "/projects" },
   { label: "Contact", path: "/contact" },
 ];
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuToggleRef = useRef(null);
+  const navigationRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (menuOpen) {
+      navigationRef.current?.querySelector("a")?.focus();
+    }
+  }, [menuOpen]);
 
   function handleMenuKeyDown(event) {
     if (event.key === "Escape" && menuOpen) {
@@ -30,6 +33,7 @@ function Navbar() {
       </Link>
 
       <nav
+        ref={navigationRef}
         id="primary-navigation"
         className={`nav-links ${menuOpen ? "nav-open" : ""}`}
         aria-label="Main navigation"

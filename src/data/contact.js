@@ -3,7 +3,7 @@ export const contactDetails = {
     label: "GitHub",
     url: "https://github.com/khishaplays",
   },
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/lisah-lakhisha",
   email: "lakhishaloud028@gmail.com",
 };
 

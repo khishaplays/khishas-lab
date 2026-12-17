@@ -133,8 +133,6 @@ export const toolkitTechnologies = [
     details:
       "REST API design and HTTP response behavior are documented in the Flask CRUD API Lab journal entry.",
     projectIds: [],
-    contextPath: "/journal",
-    contextLabel: "Engineering Journal notes",
   },
   {
     id: "jira",
@@ -144,8 +142,6 @@ export const toolkitTechnologies = [
     details:
       "Used to coordinate tasks and contribute to group software development.",
     projectIds: [],
-    contextPath: "/about#group-work",
-    contextLabel: "Group project experience",
   },
   {
     id: "collaborative-task-management",
@@ -155,8 +151,6 @@ export const toolkitTechnologies = [
     details:
       "Confirmed group-project experience includes collaborative task management using Jira.",
     projectIds: [],
-    contextPath: "/about#group-work",
-    contextLabel: "Group project experience",
   },
   {
     id: "team-collaboration",
@@ -166,8 +160,6 @@ export const toolkitTechnologies = [
     details:
       "Collaborative group-project experience includes shared communication and development workflows.",
     projectIds: [],
-    contextPath: "/about#group-work",
-    contextLabel: "Group project experience",
   },
   {
     id: "team-communication",
@@ -177,8 +169,6 @@ export const toolkitTechnologies = [
     details:
       "Team communication is part of the confirmed collaborative project experience.",
     projectIds: [],
-    contextPath: "/about#group-work",
-    contextLabel: "Group project experience",
   },
   {
     id: "shared-workflows",
@@ -188,8 +178,6 @@ export const toolkitTechnologies = [
     details:
       "Confirmed group-project experience includes contributing through shared development workflows.",
     projectIds: [],
-    contextPath: "/about#group-work",
-    contextLabel: "Group project experience",
   },
   {
     id: "collaborative-problem-solving",
@@ -199,8 +187,6 @@ export const toolkitTechnologies = [
     details:
       "Collaborative problem-solving is part of the confirmed group software project experience at CUEA.",
     projectIds: [],
-    contextPath: "/about#group-work",
-    contextLabel: "Group project experience",
   },
   {
     id: "hackathon-participation",
@@ -210,8 +196,6 @@ export const toolkitTechnologies = [
     details:
       "Hackathon participation is included in the confirmed CUEA experience.",
     projectIds: [],
-    contextPath: "/about#group-work",
-    contextLabel: "CUEA experience",
   },
   {
     id: "software-innovation",
