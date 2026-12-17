@@ -8,13 +8,11 @@ I’m Lisa Lakisha, a software engineering graduate interested in building pract
 
 ## Portfolio
 
-- **Home** — Introduction, selected projects, and a preview of the Toolkit.
-- **About** — Background, education, working approach, and skills.
-- **Workbench** — An interactive catalogue of projects, with filters and project details.
-- **Toolkit** — Technologies and development practices connected to the portfolio and its projects.
-- **Journal** — Technical notes and reflections on frontend, backend, full-stack, and developer-tool work.
-- **Journey** — Education, project milestones, and ongoing development.
-- **Contact** — Ways to get in touch and areas of professional interest.
+- **Home** (`/`) — Introduction, background, journey, toolkit, and selected work.
+- **Projects** (`/projects`) — The interactive workbench, with project filters and details.
+- **Contact** (`/contact`) — Ways to get in touch and areas of professional interest.
+
+The retired routes `/about`, `/skills`, `/journey`, and `/journal` redirect to Home. Unknown routes show a not-found page.
 
 ## Technologies
 
@@ -54,4 +52,4 @@ A public deployment URL for Khisha’s Lab is not currently configured in the re
 
 - **GitHub:** [github.com/khishaplays](https://github.com/khishaplays)
 - **Email:** [lakhishaloud028@gmail.com](mailto:lakhishaloud028@gmail.com)
-- **LinkedIn:** No profile URL is currently configured in the portfolio.
+- **LinkedIn:** [linkedin.com/in/lisah-lakhisha](https://www.linkedin.com/in/lisah-lakhisha)

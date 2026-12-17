@@ -5,6 +5,10 @@
   color: var(--espresso);
 }
 
+.home-toolkit-full .toolkit-section {
+  margin-top: 0;
+}
+
 .toolkit-intro {
   position: relative;
   display: flex;
@@ -155,6 +159,9 @@
 .toolkit-technology-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
   gap: 10px;
 }
 
@@ -202,7 +209,7 @@
 }
 
 .toolkit-detail {
-  min-height: 100%;
+  align-self: start;
   padding: clamp(24px, 4vw, 38px);
   border: 1px solid var(--border);
   border-radius: 5px;
@@ -214,6 +221,19 @@
       rgba(44, 25, 19, 0.045) 36px
     ),
     rgba(239, 222, 204, 0.82);
+  animation: toolkit-detail-reveal 220ms ease both;
+}
+
+@keyframes toolkit-detail-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .toolkit-detail-topline {
@@ -377,6 +397,11 @@
   outline-offset: 3px;
 }
 
+.toolkit-section :focus-visible {
+  outline: 3px solid var(--mocha);
+  outline-offset: 3px;
+}
+
 @media (max-width: 760px) {
   .toolkit-page {
     padding: 55px 6% 75px;
@@ -474,7 +499,9 @@
 @media (prefers-reduced-motion: reduce) {
   .toolkit-filter,
   .toolkit-technology-button,
-  .toolkit-project-link {
+  .toolkit-project-link,
+  .toolkit-detail {
     transition: none;
+    animation: none;
   }
 }

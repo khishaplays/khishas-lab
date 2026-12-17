@@ -6,11 +6,7 @@ import "./Footer.css";
 
 const footerNavigation = [
   { label: "Home", path: "/" },
-  { label: "About", path: "/about" },
-  { label: "Workbench", path: "/projects" },
-  { label: "Toolkit", path: "/skills" },
-  { label: "Journal", path: "/journal" },
-  { label: "Journey", path: "/journey" },
+  { label: "Projects", path: "/projects" },
   { label: "Contact", path: "/contact" },
 ];
 

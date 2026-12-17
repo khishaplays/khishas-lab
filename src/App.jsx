@@ -1,11 +1,7 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-import Journal from "./pages/Journal";
+import { BrowserRouter, Routes, Route, Link, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
-import About from "./pages/About";
-import Skills from "./pages/Skills";
-import Journey from "./pages/Journey";
 import Contact from "./pages/Contact";
 import Footer from "./components/Footer";
 
@@ -39,23 +35,17 @@ function App() {
             {/* HOME */}
             <Route path="/" element={<Home />} />
 
-            {/* ABOUT */}
-            <Route path="/about" element={<About />} />
-
             {/* PROJECTS — INTERACTIVE WORKBENCH */}
             <Route path="/projects" element={<Projects />} />
 
-            {/* SKILLS */}
-            <Route path="/skills" element={<Skills />} />
-
-            {/* ENGINEERING JOURNAL */}
-            <Route path="/journal" element={<Journal />} />
-
-            {/* JOURNEY */}
-            <Route path="/journey" element={<Journey />} />
-
             {/* CONTACT */}
             <Route path="/contact" element={<Contact />} />
+
+            {/* RETIRED PAGE ROUTES */}
+            <Route path="/about" element={<Navigate to="/" replace />} />
+            <Route path="/skills" element={<Navigate to="/" replace />} />
+            <Route path="/journey" element={<Navigate to="/" replace />} />
+            <Route path="/journal" element={<Navigate to="/" replace />} />
 
             {/* UNKNOWN ROUTES */}
             <Route
