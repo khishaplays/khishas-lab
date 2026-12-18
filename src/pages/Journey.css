@@ -219,7 +219,8 @@
 }
 
 .journey-card:hover,
-.journey-card:has(.journey-card-toggle[aria-expanded="true"]) {
+.journey-card:has(.journey-card-toggle[aria-expanded="true"]),
+.journey-card-expanded {
   border-color: rgba(128, 81, 55, 0.38);
   box-shadow: 0 10px 26px rgba(44, 25, 19, 0.06);
 }
@@ -236,6 +237,10 @@
   color: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+.journey-card-static {
+  cursor: default;
 }
 
 .journey-card-copy {
@@ -301,24 +306,21 @@
   padding: 0 clamp(20px, 3.2vw, 30px) 30px;
 }
 
-.journey-details,
-.journey-strathmore-learning > div[id] {
+.journey-details {
   transition:
     opacity 180ms ease,
     transform 180ms ease,
     display 180ms allow-discrete;
 }
 
-.journey-details[hidden],
-.journey-strathmore-learning > div[id][hidden] {
+.journey-details[hidden] {
   display: none;
   opacity: 0;
   transform: translateY(-4px);
 }
 
 @starting-style {
-  .journey-details:not([hidden]),
-  .journey-strathmore-learning > div[id]:not([hidden]) {
+  .journey-details:not([hidden]) {
     opacity: 0;
     transform: translateY(-4px);
   }
@@ -433,14 +435,13 @@
   font-size: 0.7rem;
 }
 
-.journey-education-expand {
+.journey-education-heading {
   display: flex;
   width: 100%;
   min-height: 38px;
-  margin-top: 14px;
+  margin: 14px 0 0;
   padding: 7px 0;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   border: 0;
   border-top: 1px solid var(--border);
@@ -450,12 +451,6 @@
   font-size: 0.76rem;
   font-weight: 600;
   text-align: left;
-  cursor: pointer;
-}
-
-.journey-education-expand:focus-visible {
-  outline: 2px solid var(--mocha);
-  outline-offset: 3px;
 }
 
 .journey-strathmore-description {

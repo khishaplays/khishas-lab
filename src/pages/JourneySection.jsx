@@ -2,8 +2,6 @@ import { useState } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
-  ChevronDown,
-  ChevronUp,
   ExternalLink,
   GraduationCap,
 } from "lucide-react";
@@ -47,7 +45,6 @@ function JourneyProjectLink({ project }) {
 }
 
 function MilestoneDetails({ milestone, isOpen }) {
-  const [openEducationRecord, setOpenEducationRecord] = useState(null);
   const relatedProjects = milestone.projectIds
     .map((projectId) => projects.find((project) => project.id === projectId))
     .filter(Boolean);
@@ -126,27 +123,11 @@ function MilestoneDetails({ milestone, isOpen }) {
                 )}
                 {record.technicalLearning && (
                   <div className="journey-strathmore-learning">
-                    <button
-                      className="journey-education-expand"
-                      type="button"
-                      aria-expanded={openEducationRecord === record.id}
-                      aria-controls={`journey-education-learning-${record.id}`}
-                      onClick={() =>
-                        setOpenEducationRecord((open) =>
-                          open === record.id ? null : record.id,
-                        )
-                      }
-                    >
+                    <p className="journey-education-heading">
                       <span>{record.technicalLearning.heading}</span>
-                      {openEducationRecord === record.id ? (
-                        <ChevronUp size={16} aria-hidden="true" />
-                      ) : (
-                        <ChevronDown size={16} aria-hidden="true" />
-                      )}
-                    </button>
+                    </p>
                     <div
                       id={`journey-education-learning-${record.id}`}
-                      hidden={openEducationRecord !== record.id}
                     >
                       <p className="journey-strathmore-description">
                         {record.technicalLearning.description}
@@ -279,7 +260,9 @@ function JourneySection({ onFilterChange }) {
 
         <ol className="journey-timeline">
           {visibleMilestones.map((milestone) => {
-            const isOpen = openMilestone === milestone.id;
+            const isEducation = milestone.id === "learning";
+            const isOpen = isEducation || openMilestone === milestone.id;
+            const CardToggle = isEducation ? "div" : "button";
 
             return (
               <li
@@ -289,13 +272,23 @@ function JourneySection({ onFilterChange }) {
                 <span className="journey-marker" aria-hidden="true">
                   {milestone.number}
                 </span>
-                <article className="journey-card">
-                  <button
-                    className="journey-card-toggle"
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={`journey-details-${milestone.id}`}
-                    onClick={() => toggleMilestone(milestone.id)}
+                <article
+                  className={`journey-card${isEducation ? " journey-card-expanded" : ""}`}
+                >
+                  <CardToggle
+                    className={`journey-card-toggle${isEducation ? " journey-card-static" : ""}`}
+                    type={isEducation ? undefined : "button"}
+                    aria-expanded={isEducation ? undefined : isOpen}
+                    aria-controls={
+                      isEducation
+                        ? undefined
+                        : `journey-details-${milestone.id}`
+                    }
+                    onClick={
+                      isEducation
+                        ? undefined
+                        : () => toggleMilestone(milestone.id)
+                    }
                   >
                     <span className="journey-card-copy">
                       <span className="journey-card-meta">
@@ -313,15 +306,17 @@ function JourneySection({ onFilterChange }) {
                       <span className="journey-status">
                         {milestone.status}
                       </span>
-                      <span className="journey-toggle-icon" aria-hidden="true">
-                        {isOpen ? (
-                          <ArrowDown size={19} />
-                        ) : (
-                          <ArrowUpRight size={19} />
-                        )}
-                      </span>
+                      {!isEducation && (
+                        <span className="journey-toggle-icon" aria-hidden="true">
+                          {isOpen ? (
+                            <ArrowDown size={19} />
+                          ) : (
+                            <ArrowUpRight size={19} />
+                          )}
+                        </span>
+                      )}
                     </span>
-                  </button>
+                  </CardToggle>
                   <MilestoneDetails
                     milestone={milestone}
                     isOpen={isOpen}
